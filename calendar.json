@@ -116,13 +116,13 @@
     },
     {
       "day": 11,
-      "photo": "",
-      "song": "",
+      "photo": "media/photos/5755a93b323f1d00538bd2b3f348ac76.jpg",
+      "song": "media/music/82868370fe1c51441102ff4a32ad75b7.mp3",
       "title": "",
       "message": "",
-      "chosenBy": "Embla",
-      "songTitle": "",
-      "artist": ""
+      "chosenBy": "Charlie",
+      "songTitle": "Movin’ To The Sun",
+      "artist": " ULTRA NATÉ "
     },
     {
       "day": 12,
@@ -247,22 +247,22 @@
     {
       "day": 24,
       "photo": "",
-      "song": "",
+      "song": "media/music/c204dd6d25a1e41899c845116f2ecf2d.mp3",
       "title": "",
       "message": "",
       "chosenBy": "Seth",
-      "songTitle": "",
-      "artist": ""
+      "songTitle": "Wishing Tree Song",
+      "artist": "True and the Rainbow Kingdom"
     },
     {
       "day": 25,
-      "photo": "",
-      "song": "",
+      "photo": "media/photos/bd2ee9ec34ab6dce4602db99ba7edb16.jpg",
+      "song": "media/music/859e7e5085284066a06d74c250d297ed.mp3",
       "title": "",
       "message": "",
-      "chosenBy": "XXX",
-      "songTitle": "Song",
-      "artist": "Title"
+      "chosenBy": "Solene",
+      "songTitle": "Papoutai",
+      "artist": "Stromae"
     }
   ]
 }
