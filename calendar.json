@@ -21,7 +21,7 @@
       "title": "",
       "message": "",
       "chosenBy": "Mamina",
-      "songTitle": "J'ai une maison pleine de fenetres",
+      "songTitle": "J'ai Une Maison Pleine De Fenetres",
       "artist": "Anne Sylvestre"
     },
     {
@@ -31,7 +31,7 @@
       "title": "",
       "message": "",
       "chosenBy": "Papou",
-      "songTitle": "La belle histoire",
+      "songTitle": "La Belle Histoire",
       "artist": "Henri Des"
     },
     {
@@ -41,7 +41,7 @@
       "title": "",
       "message": "",
       "chosenBy": "Marion",
-      "songTitle": "Je suis mali",
+      "songTitle": "Je Suis Mali",
       "artist": "Lanomali"
     },
     {
@@ -51,7 +51,7 @@
       "title": "",
       "message": "",
       "chosenBy": "Anouck",
-      "songTitle": "D'accord-",
+      "songTitle": "D'accord",
       "artist": "Marine"
     },
     {
@@ -81,7 +81,7 @@
       "title": "",
       "message": "",
       "chosenBy": "Antoine",
-      "songTitle": "Tout change partout",
+      "songTitle": "Tout Change Partout",
       "artist": "Henri Des "
     },
     {
@@ -131,7 +131,7 @@
       "title": "",
       "message": "",
       "chosenBy": "Lucy",
-      "songTitle": "Against me",
+      "songTitle": "Against Me",
       "artist": "New Wave"
     },
     {
@@ -181,33 +181,33 @@
       "title": "",
       "message": "",
       "chosenBy": "Donna",
-      "songTitle": "Mary's boy child",
+      "songTitle": "Mary's Boy Child",
       "artist": "Boney M"
     },
     {
       "day": 18,
-      "photo": "",
-      "song": "",
+      "photo": "media/photos/193759c11538f66efdd1ff66b629b8a9.jpg",
+      "song": "media/music/f600497bc582ec3b55cff0d97b278cbe.mp3",
       "title": "",
       "message": "",
       "chosenBy": "Ashwin and co",
-      "songTitle": "",
-      "artist": ""
+      "songTitle": "Atomic ",
+      "artist": "Blondie"
     },
     {
       "day": 19,
       "photo": "",
-      "song": "",
+      "song": "media/music/f139bc11590a5dd3090a341e7f7d9d38.mp3",
       "title": "",
       "message": "",
       "chosenBy": "Alice and Hya",
-      "songTitle": "",
-      "artist": ""
+      "songTitle": "Last Christmas!",
+      "artist": "Peppa Pig"
     },
     {
       "day": 20,
       "photo": "",
-      "song": "",
+      "song": "media/music/ee52890f0fbf5eec7d45f92e9b0e01d6.mp3",
       "title": "",
       "message": "",
       "chosenBy": "Louise",
@@ -216,18 +216,18 @@
     },
     {
       "day": 21,
-      "photo": "",
-      "song": "",
+      "photo": "media/photos/30d2c43cda55daba4d3daed4f5a81ab5.jpg",
+      "song": "media/music/597377e3c47bb6ba7639cdcdbf0b9f74.mp3",
       "title": "",
       "message": "",
       "chosenBy": "Grandma",
-      "songTitle": "Holy Night",
-      "artist": ""
+      "songTitle": "O Holy Night",
+      "artist": "John Williams"
     },
     {
       "day": 22,
       "photo": "",
-      "song": "",
+      "song": "media/music/d59b38ebd8f1ed0f5cddb796c30932f6.mp3",
       "title": "",
       "message": "",
       "chosenBy": "Lola",
@@ -237,11 +237,11 @@
     {
       "day": 23,
       "photo": "",
-      "song": "",
+      "song": "media/music/bf14a7941b019596d6d67cae700db1c3.mp3",
       "title": "",
       "message": "",
       "chosenBy": "Riley",
-      "songTitle": "I like to move it",
+      "songTitle": "I Like To Move It",
       "artist": "Reel 2 Reel"
     },
     {
