@@ -96,7 +96,7 @@
       "song": "media/music/9894d82078581945886bfd820bc01f8d.mp3",
       "title": "",
       "message": "",
-      "chosenBy": "Dinah",
+      "chosenBy": "Aunty Dinah",
       "songTitle": "Jingle Bell Rock",
       "artist": "Bobby Helms"
     },
@@ -132,7 +132,7 @@
     },
     {
       "day": 10,
-      "photo": "",
+      "photo": "media/photos/58177e32032155d6edab3b7f5e53e047.png",
       "song": "media/music/2831d19847f870dc854806bf99b4276d.mp3",
       "title": "",
       "message": "",
@@ -252,11 +252,11 @@
     },
     {
       "day": 22,
-      "photo": "",
+      "photo": "media/photos/8daa58695cdfb92b555d45f418731f87.png",
       "song": "media/music/ee52890f0fbf5eec7d45f92e9b0e01d6.mp3",
       "title": "",
       "message": "",
-      "chosenBy": "Louise",
+      "chosenBy": "Aunty Louise",
       "songTitle": "Rockin Around the Christmas Tree",
       "artist": "Brenda Lee"
     },
