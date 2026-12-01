@@ -16,6 +16,16 @@
   "doors": [
     {
       "day": 1,
+      "photo": "media/photos/4a0ffad2ebd9f9f19afb3c17873c3da8.jpg",
+      "song": "media/music/a081c0dfe8af44a672a3465f0d4a753c.mp3",
+      "title": "",
+      "message": "",
+      "chosenBy": "Finn",
+      "songTitle": "Papa Mama Loca Pipa",
+      "artist": "Despicable me 3"
+    },
+    {
+      "day": 2,
       "photo": "",
       "song": "media/music/011f055f41ca7685e70c1f32b22f0f4a.mp3",
       "title": "",
@@ -25,7 +35,7 @@
       "artist": "Anne Sylvestre"
     },
     {
-      "day": 2,
+      "day": 3,
       "photo": "media/photos/bcfcefabf8db14a422fc947a54969744.jpg",
       "song": "media/music/17af85514c9fdab920330b26e14f9920.mp3",
       "title": "",
@@ -35,7 +45,7 @@
       "artist": "Henri Des"
     },
     {
-      "day": 3,
+      "day": 4,
       "photo": "media/photos/4fa04c303b2e09fb7fbb8933fff8d41a.jpg",
       "song": "media/music/293834b9f3912f631213316ff29a50e5.mp3",
       "title": "",
@@ -45,7 +55,7 @@
       "artist": "Lanomali"
     },
     {
-      "day": 4,
+      "day": 5,
       "photo": "media/photos/df0412f46facc25b759f51d545714e68.jpg",
       "song": "media/music/3459f7e1af5af4934d14b1cca7f8415e.mp3",
       "title": "",
@@ -55,7 +65,7 @@
       "artist": "Marine"
     },
     {
-      "day": 5,
+      "day": 6,
       "photo": "media/photos/19fac9742297685fe8318a62ba2bfebd.jpg",
       "song": "media/music/edbcd8af9e2695192c2852243036565c.mp3",
       "title": "",
@@ -65,7 +75,7 @@
       "artist": "Robert Miles"
     },
     {
-      "day": 6,
+      "day": 7,
       "photo": "",
       "song": "media/music/2831d19847f870dc854806bf99b4276d.mp3",
       "title": "",
@@ -75,7 +85,7 @@
       "artist": "Concrete Knives"
     },
     {
-      "day": 7,
+      "day": 8,
       "photo": "",
       "song": "media/music/079b9bc3476bf0c1089e15d32e17f7fe.mp3",
       "title": "",
@@ -85,7 +95,7 @@
       "artist": "Henri Des "
     },
     {
-      "day": 8,
+      "day": 9,
       "photo": "",
       "song": "media/music/a953f442dd1041862795acfb1a84bdb1.mp3",
       "title": "",
@@ -95,7 +105,7 @@
       "artist": "Barbatuques "
     },
     {
-      "day": 9,
+      "day": 10,
       "photo": "media/photos/e132d3e82a205f0c5e40c5710a9e7cb6.jpg",
       "song": "media/music/3e5c017ce63c6c4c6cd216a7aa977731.mp3",
       "title": "",
@@ -105,7 +115,7 @@
       "artist": "Huntrix"
     },
     {
-      "day": 10,
+      "day": 11,
       "photo": "",
       "song": "media/music/b62cc0ba76cfa70bc2cbd0c547aaabff.mp3",
       "title": "",
@@ -115,7 +125,7 @@
       "artist": "Electric Light Orchestra"
     },
     {
-      "day": 11,
+      "day": 12,
       "photo": "media/photos/5755a93b323f1d00538bd2b3f348ac76.jpg",
       "song": "media/music/82868370fe1c51441102ff4a32ad75b7.mp3",
       "title": "",
@@ -125,7 +135,7 @@
       "artist": " ULTRA NATÉ "
     },
     {
-      "day": 12,
+      "day": 13,
       "photo": "media/photos/4d7319eb1375ad77f5f2304250e62cd8.jpg",
       "song": "media/music/1b653b6eb33c2506d2afd1c95c74c2c5.mp3",
       "title": "",
@@ -135,7 +145,7 @@
       "artist": "New Wave"
     },
     {
-      "day": 13,
+      "day": 14,
       "photo": "media/photos/312fa5016bdfc09c961e8ac44a2b9cc1.jpg",
       "song": "",
       "title": "",
@@ -143,16 +153,6 @@
       "chosenBy": "Artie",
       "songTitle": "",
       "artist": ""
-    },
-    {
-      "day": 14,
-      "photo": "",
-      "song": "media/music/a081c0dfe8af44a672a3465f0d4a753c.mp3",
-      "title": "",
-      "message": "",
-      "chosenBy": "Finn",
-      "songTitle": "Papa Mama Loca Pipa",
-      "artist": "Despicable me 3"
     },
     {
       "day": 15,
