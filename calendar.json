@@ -53,65 +53,15 @@
     {
       "day": 2,
       "photo": "",
-      "song": "media/music/011f055f41ca7685e70c1f32b22f0f4a.mp3",
+      "song": "media/music/80735974eeb06a12ed45746fae53ae26.mp3",
       "title": "",
       "message": "",
-      "chosenBy": "Mamina",
-      "songTitle": "J'ai Une Maison Pleine De Fenetres",
-      "artist": "Anne Sylvestre"
+      "chosenBy": "Donna",
+      "songTitle": "Mary's Boy Child",
+      "artist": "Boney M"
     },
     {
       "day": 3,
-      "photo": "media/photos/bcfcefabf8db14a422fc947a54969744.jpg",
-      "song": "media/music/17af85514c9fdab920330b26e14f9920.mp3",
-      "title": "",
-      "message": "",
-      "chosenBy": "Papou",
-      "songTitle": "La Belle Histoire",
-      "artist": "Henri Des"
-    },
-    {
-      "day": 4,
-      "photo": "media/photos/4fa04c303b2e09fb7fbb8933fff8d41a.jpg",
-      "song": "media/music/293834b9f3912f631213316ff29a50e5.mp3",
-      "title": "",
-      "message": "",
-      "chosenBy": "Marion",
-      "songTitle": "Je Suis Mali",
-      "artist": "Lanomali"
-    },
-    {
-      "day": 5,
-      "photo": "media/photos/df0412f46facc25b759f51d545714e68.jpg",
-      "song": "media/music/3459f7e1af5af4934d14b1cca7f8415e.mp3",
-      "title": "",
-      "message": "",
-      "chosenBy": "Anouck",
-      "songTitle": "D'accord",
-      "artist": "Marine"
-    },
-    {
-      "day": 6,
-      "photo": "media/photos/19fac9742297685fe8318a62ba2bfebd.jpg",
-      "song": "media/music/edbcd8af9e2695192c2852243036565c.mp3",
-      "title": "",
-      "message": "",
-      "chosenBy": "Joaquim",
-      "songTitle": "Children",
-      "artist": "Robert Miles"
-    },
-    {
-      "day": 7,
-      "photo": "",
-      "song": "media/music/2831d19847f870dc854806bf99b4276d.mp3",
-      "title": "",
-      "message": "",
-      "chosenBy": "Nicolas",
-      "songTitle": "Brand New Start",
-      "artist": "Concrete Knives"
-    },
-    {
-      "day": 8,
       "photo": "",
       "song": "media/music/079b9bc3476bf0c1089e15d32e17f7fe.mp3",
       "title": "",
@@ -121,137 +71,17 @@
       "artist": "Henri Des "
     },
     {
-      "day": 9,
-      "photo": "",
-      "song": "media/music/a953f442dd1041862795acfb1a84bdb1.mp3",
+      "day": 4,
+      "photo": "media/photos/4e7104bbd1c7b05181e58ae9a8619a22.jpeg",
+      "song": "media/music/011f055f41ca7685e70c1f32b22f0f4a.mp3",
       "title": "",
       "message": "",
-      "chosenBy": "Charlotte",
-      "songTitle": "Samba Lele",
-      "artist": "Barbatuques "
+      "chosenBy": "Mamina",
+      "songTitle": "J'ai Une Maison Pleine De Fenetres",
+      "artist": "Anne Sylvestre"
     },
     {
-      "day": 10,
-      "photo": "media/photos/e132d3e82a205f0c5e40c5710a9e7cb6.jpg",
-      "song": "media/music/3e5c017ce63c6c4c6cd216a7aa977731.mp3",
-      "title": "",
-      "message": "",
-      "chosenBy": "Roxane",
-      "songTitle": "Golden",
-      "artist": "Huntrix"
-    },
-    {
-      "day": 11,
-      "photo": "",
-      "song": "media/music/b62cc0ba76cfa70bc2cbd0c547aaabff.mp3",
-      "title": "",
-      "message": "",
-      "chosenBy": "Isadora",
-      "songTitle": "Last Train To London",
-      "artist": "Electric Light Orchestra"
-    },
-    {
-      "day": 12,
-      "photo": "media/photos/5755a93b323f1d00538bd2b3f348ac76.jpg",
-      "song": "media/music/82868370fe1c51441102ff4a32ad75b7.mp3",
-      "title": "",
-      "message": "",
-      "chosenBy": "Charlie",
-      "songTitle": "Movin’ To The Sun",
-      "artist": " ULTRA NATÉ "
-    },
-    {
-      "day": 13,
-      "photo": "media/photos/4d7319eb1375ad77f5f2304250e62cd8.jpg",
-      "song": "media/music/1b653b6eb33c2506d2afd1c95c74c2c5.mp3",
-      "title": "",
-      "message": "",
-      "chosenBy": "Lucy",
-      "songTitle": "Against Me",
-      "artist": "New Wave"
-    },
-    {
-      "day": 14,
-      "photo": "media/photos/312fa5016bdfc09c961e8ac44a2b9cc1.jpg",
-      "song": "",
-      "title": "",
-      "message": "",
-      "chosenBy": "Artie",
-      "songTitle": "",
-      "artist": ""
-    },
-    {
-      "day": 15,
-      "photo": "",
-      "song": "media/music/9894d82078581945886bfd820bc01f8d.mp3",
-      "title": "",
-      "message": "",
-      "chosenBy": "Dinah",
-      "songTitle": "Jingle Bell Rock",
-      "artist": "Bobby Helms"
-    },
-    {
-      "day": 16,
-      "photo": "",
-      "song": "media/music/1160813620d1fbc7a22e50204567be89.mp3",
-      "title": "",
-      "message": "",
-      "chosenBy": "Dinah's children",
-      "songTitle": "Feliz Navidad ",
-      "artist": " José Feliciano"
-    },
-    {
-      "day": 17,
-      "photo": "",
-      "song": "media/music/80735974eeb06a12ed45746fae53ae26.mp3",
-      "title": "",
-      "message": "",
-      "chosenBy": "Donna",
-      "songTitle": "Mary's Boy Child",
-      "artist": "Boney M"
-    },
-    {
-      "day": 18,
-      "photo": "media/photos/193759c11538f66efdd1ff66b629b8a9.jpg",
-      "song": "media/music/f600497bc582ec3b55cff0d97b278cbe.mp3",
-      "title": "",
-      "message": "",
-      "chosenBy": "Ashwin and co",
-      "songTitle": "Atomic ",
-      "artist": "Blondie"
-    },
-    {
-      "day": 19,
-      "photo": "",
-      "song": "media/music/f139bc11590a5dd3090a341e7f7d9d38.mp3",
-      "title": "",
-      "message": "",
-      "chosenBy": "Alice and Hya",
-      "songTitle": "Last Christmas!",
-      "artist": "Peppa Pig"
-    },
-    {
-      "day": 20,
-      "photo": "",
-      "song": "media/music/ee52890f0fbf5eec7d45f92e9b0e01d6.mp3",
-      "title": "",
-      "message": "",
-      "chosenBy": "Louise",
-      "songTitle": "Rockin Around the Christmas Tree",
-      "artist": "Brenda Lee"
-    },
-    {
-      "day": 21,
-      "photo": "media/photos/30d2c43cda55daba4d3daed4f5a81ab5.jpg",
-      "song": "media/music/597377e3c47bb6ba7639cdcdbf0b9f74.mp3",
-      "title": "",
-      "message": "",
-      "chosenBy": "Grandma",
-      "songTitle": "O Holy Night",
-      "artist": "John Williams"
-    },
-    {
-      "day": 22,
+      "day": 5,
       "photo": "",
       "song": "media/music/d59b38ebd8f1ed0f5cddb796c30932f6.mp3",
       "title": "",
@@ -261,7 +91,127 @@
       "artist": "The Wiggles"
     },
     {
-      "day": 23,
+      "day": 6,
+      "photo": "",
+      "song": "media/music/9894d82078581945886bfd820bc01f8d.mp3",
+      "title": "",
+      "message": "",
+      "chosenBy": "Dinah",
+      "songTitle": "Jingle Bell Rock",
+      "artist": "Bobby Helms"
+    },
+    {
+      "day": 7,
+      "photo": "media/photos/e132d3e82a205f0c5e40c5710a9e7cb6.jpg",
+      "song": "media/music/3e5c017ce63c6c4c6cd216a7aa977731.mp3",
+      "title": "",
+      "message": "",
+      "chosenBy": "Roxane",
+      "songTitle": "Golden",
+      "artist": "Huntrix"
+    },
+    {
+      "day": 8,
+      "photo": "",
+      "song": "media/music/a953f442dd1041862795acfb1a84bdb1.mp3",
+      "title": "",
+      "message": "",
+      "chosenBy": "Charlotte",
+      "songTitle": "Samba Lele",
+      "artist": "Barbatuques "
+    },
+    {
+      "day": 9,
+      "photo": "media/photos/30d2c43cda55daba4d3daed4f5a81ab5.jpg",
+      "song": "media/music/597377e3c47bb6ba7639cdcdbf0b9f74.mp3",
+      "title": "",
+      "message": "",
+      "chosenBy": "Grandma",
+      "songTitle": "O Holy Night",
+      "artist": "John Williams"
+    },
+    {
+      "day": 10,
+      "photo": "",
+      "song": "media/music/2831d19847f870dc854806bf99b4276d.mp3",
+      "title": "",
+      "message": "",
+      "chosenBy": "Nicolas",
+      "songTitle": "Brand New Start",
+      "artist": "Concrete Knives"
+    },
+    {
+      "day": 11,
+      "photo": "media/photos/5755a93b323f1d00538bd2b3f348ac76.jpg",
+      "song": "media/music/82868370fe1c51441102ff4a32ad75b7.mp3",
+      "title": "",
+      "message": "",
+      "chosenBy": "Charlie",
+      "songTitle": "Movin’ To The Sun",
+      "artist": " ULTRA NATÉ "
+    },
+    {
+      "day": 12,
+      "photo": "",
+      "song": "media/music/1160813620d1fbc7a22e50204567be89.mp3",
+      "title": "",
+      "message": "",
+      "chosenBy": "Dinah's children",
+      "songTitle": "Feliz Navidad ",
+      "artist": " José Feliciano"
+    },
+    {
+      "day": 13,
+      "photo": "",
+      "song": "media/music/f139bc11590a5dd3090a341e7f7d9d38.mp3",
+      "title": "",
+      "message": "",
+      "chosenBy": "Alice and Hya",
+      "songTitle": "Last Christmas!",
+      "artist": "Peppa Pig"
+    },
+    {
+      "day": 14,
+      "photo": "media/photos/4d7319eb1375ad77f5f2304250e62cd8.jpg",
+      "song": "media/music/1b653b6eb33c2506d2afd1c95c74c2c5.mp3",
+      "title": "",
+      "message": "",
+      "chosenBy": "Lucy",
+      "songTitle": "Against Me",
+      "artist": "New Wave"
+    },
+    {
+      "day": 15,
+      "photo": "media/photos/86e266abd4142911cce79589782e9f76.jpeg",
+      "song": "media/music/17af85514c9fdab920330b26e14f9920.mp3",
+      "title": "",
+      "message": "",
+      "chosenBy": "Papou",
+      "songTitle": "La Belle Histoire",
+      "artist": "Henri Des"
+    },
+    {
+      "day": 16,
+      "photo": "media/photos/312fa5016bdfc09c961e8ac44a2b9cc1.jpg",
+      "song": "",
+      "title": "",
+      "message": "",
+      "chosenBy": "Artie",
+      "songTitle": "",
+      "artist": ""
+    },
+    {
+      "day": 17,
+      "photo": "media/photos/bd2ee9ec34ab6dce4602db99ba7edb16.jpg",
+      "song": "media/music/859e7e5085284066a06d74c250d297ed.mp3",
+      "title": "",
+      "message": "",
+      "chosenBy": "Solene",
+      "songTitle": "Papoutai",
+      "artist": "Stromae"
+    },
+    {
+      "day": 18,
       "photo": "",
       "song": "media/music/bf14a7941b019596d6d67cae700db1c3.mp3",
       "title": "",
@@ -271,7 +221,17 @@
       "artist": "Reel 2 Reel"
     },
     {
-      "day": 24,
+      "day": 19,
+      "photo": "media/photos/19fac9742297685fe8318a62ba2bfebd.jpg",
+      "song": "media/music/edbcd8af9e2695192c2852243036565c.mp3",
+      "title": "",
+      "message": "",
+      "chosenBy": "Joaquim",
+      "songTitle": "Children",
+      "artist": "Robert Miles"
+    },
+    {
+      "day": 20,
       "photo": "",
       "song": "media/music/c204dd6d25a1e41899c845116f2ecf2d.mp3",
       "title": "",
@@ -281,14 +241,54 @@
       "artist": "True and the Rainbow Kingdom"
     },
     {
-      "day": 25,
-      "photo": "media/photos/bd2ee9ec34ab6dce4602db99ba7edb16.jpg",
-      "song": "media/music/859e7e5085284066a06d74c250d297ed.mp3",
+      "day": 21,
+      "photo": "media/photos/df0412f46facc25b759f51d545714e68.jpg",
+      "song": "media/music/3459f7e1af5af4934d14b1cca7f8415e.mp3",
       "title": "",
       "message": "",
-      "chosenBy": "Solene",
-      "songTitle": "Papoutai",
-      "artist": "Stromae"
+      "chosenBy": "Anouck",
+      "songTitle": "D'accord",
+      "artist": "Marine"
+    },
+    {
+      "day": 22,
+      "photo": "",
+      "song": "media/music/ee52890f0fbf5eec7d45f92e9b0e01d6.mp3",
+      "title": "",
+      "message": "",
+      "chosenBy": "Louise",
+      "songTitle": "Rockin Around the Christmas Tree",
+      "artist": "Brenda Lee"
+    },
+    {
+      "day": 23,
+      "photo": "",
+      "song": "media/music/b62cc0ba76cfa70bc2cbd0c547aaabff.mp3",
+      "title": "",
+      "message": "",
+      "chosenBy": "Isadora",
+      "songTitle": "Last Train To London",
+      "artist": "Electric Light Orchestra"
+    },
+    {
+      "day": 24,
+      "photo": "media/photos/193759c11538f66efdd1ff66b629b8a9.jpg",
+      "song": "media/music/f600497bc582ec3b55cff0d97b278cbe.mp3",
+      "title": "",
+      "message": "",
+      "chosenBy": "Ashwin and co",
+      "songTitle": "Atomic ",
+      "artist": "Blondie"
+    },
+    {
+      "day": 25,
+      "photo": "media/photos/4fa04c303b2e09fb7fbb8933fff8d41a.jpg",
+      "song": "media/music/293834b9f3912f631213316ff29a50e5.mp3",
+      "title": "",
+      "message": "",
+      "chosenBy": "Marion",
+      "songTitle": "Je Suis Mali",
+      "artist": "Lanomali"
     }
   ]
 }
