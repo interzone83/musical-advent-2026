@@ -8,7 +8,21 @@ const previewMode=new URLSearchParams(location.search).get('preview')==='1';
 // Play immediately inside the door tap handler for browser audio permissions.
 let cfg=DEFAULT;let currentAudio=null;let activeTrack='';let activeDay=null;const previewOpened={};let resetTargetDay=null;
 const safeText=s=>typeof s==='string'?s:'';
-function theme(t){t={...DEFAULT.theme,...t};const p=PRESETS[t.preset]||PRESETS.midnight;let s=document.documentElement.style;s.setProperty('--bg',p[0]);s.setProperty('--bg2',p[1]);s.setProperty('--door',p[2]+'d1');if(/^#[0-9a-f]{6}$/i.test(t.accent))s.setProperty('--accent',t.accent);document.body.classList.toggle('shape-square',t.shape==='square');document.body.classList.toggle('shape-pill',t.shape==='pill');document.body.classList.toggle('layout-staggered',t.layout==='staggered');$('calendar-title').textContent=t.title||DEFAULT.theme.title;const subtitle=$('calendar-subtitle');subtitle.textContent=typeof t.subtitle==='string'?t.subtitle:DEFAULT.theme.subtitle;subtitle.classList.toggle('hidden',!subtitle.textContent.trim());document.title=`${t.title||'Musical Advent Calendar'} ${cfg.year}`;snow(Boolean(t.snow));
+function boundedPercent(value,min,max,fallback){
+  const n=Number(value);
+  return Number.isFinite(n)?Math.max(min,Math.min(max,n)):fallback;
+}
+function photoFraming(d){
+  const zoom=boundedPercent(d.photoZoom,100,250,100),x=boundedPercent(d.photoX,0,100,50),y=boundedPercent(d.photoY,0,100,50);
+  return {zoom,x,y,custom:zoom!==100||x!==50||y!==50};
+}
+function stylePhoto(img,crop){
+  img.style.objectPosition=crop.x+'% '+crop.y+'%';
+  img.style.transformOrigin=crop.x+'% '+crop.y+'%';
+  img.style.transform=crop.custom?'scale('+(crop.zoom/100)+')':'';
+}
+
+function theme(t){t={...DEFAULT.theme,...t};const p=PRESETS[t.preset]||PRESETS.midnight;let s=document.documentElement.style;s.setProperty('--bg',p[0]);s.setProperty('--bg2',p[1]);s.setProperty('--door',p[2]+'d1');s.setProperty('--title-scale',boundedPercent(t.titleScale,70,160,100)/100);s.setProperty('--door-scale',boundedPercent(t.doorScale,65,125,100)/100);s.setProperty('--image-scale',boundedPercent(t.imageScale,80,180,100)/100);if(/^#[0-9a-f]{6}$/i.test(t.accent))s.setProperty('--accent',t.accent);document.body.classList.toggle('shape-square',t.shape==='square');document.body.classList.toggle('shape-pill',t.shape==='pill');document.body.classList.toggle('layout-staggered',t.layout==='staggered');$('calendar-title').textContent=t.title||DEFAULT.theme.title;const subtitle=$('calendar-subtitle');subtitle.textContent=typeof t.subtitle==='string'?t.subtitle:DEFAULT.theme.subtitle;subtitle.classList.toggle('hidden',!subtitle.textContent.trim());document.title=`${t.title||'Musical Advent Calendar'} ${cfg.year}`;snow(Boolean(t.snow));
   const bg=(typeof t.backgroundImage==='string'&&/^media\/(?:photos|backgrounds)\/[a-z0-9_-]+\.(?:jpe?g|png|webp)$/i.test(t.backgroundImage))?t.backgroundImage:'';
   if(t.useBackgroundImage&&bg){
     document.body.style.backgroundImage='linear-gradient(rgba(16,24,42,.65),rgba(16,24,42,.78)),url("'+bg+'")';
@@ -71,7 +85,7 @@ function displayedDoorPositions(){
   return Array.isArray(p)&&p.length===25&&p.every(day=>Number.isInteger(day)&&day>=1&&day<=25)&&new Set(p).size===25
     ?p:Array.from({length:25},(_,i)=>i+1);
 }
-function draw(){let grid=$('calendar-grid');grid.replaceChildren();let history=previewMode?previewOpened:opened();for(const n of displayedDoorPositions()){let ok=eligible(n),d=door(n),isOpen=Boolean(history[n]);let b=document.createElement('button');b.type='button';b.className='door'+(ok?'':' locked')+(isOpen?' opened':'')+(isOpen&&d.photo?' photo-revealed':'');b.setAttribute('aria-label',`December ${n}: ${isOpen?'view opened door':ok?'open door':'locked until December '+n}`);b.setAttribute('aria-disabled',String(!ok));if(isOpen&&d.photo){let photo=document.createElement('img');photo.className='door-thumbnail';photo.src=d.photo;photo.alt='';photo.loading='lazy';b.append(photo);}let number=document.createElement('span');number.className='door-number';number.textContent=n;let word=document.createElement('span');word.className='door-word';word.textContent=isOpen?'Opened':previewMode?'Preview door':(ok?'Open door':'Locked');b.append(number,word);attachLongPressReset(b,n,isOpen);b.addEventListener('click',()=>{if(Date.now()<Number(b.dataset.suppressClickUntil||0))return;if(!ok)return;openDoor(n)});grid.append(b);}}
+function draw(){let grid=$('calendar-grid');grid.replaceChildren();let history=previewMode?previewOpened:opened();for(const n of displayedDoorPositions()){let ok=eligible(n),d=door(n),isOpen=Boolean(history[n]);let b=document.createElement('button');b.type='button';b.className='door'+(ok?'':' locked')+(isOpen?' opened':'')+(isOpen&&d.photo?' photo-revealed':'');b.setAttribute('aria-label',`December ${n}: ${isOpen?'view opened door':ok?'open door':'locked until December '+n}`);b.setAttribute('aria-disabled',String(!ok));if(isOpen&&d.photo){let photo=document.createElement('img');photo.className='door-thumbnail';photo.src=d.photo;photo.alt='';photo.loading='lazy';stylePhoto(photo,photoFraming(d));b.append(photo);}let number=document.createElement('span');number.className='door-number';number.textContent=n;let word=document.createElement('span');word.className='door-word';word.textContent=isOpen?'Opened':previewMode?'Preview door':(ok?'Open door':'Locked');b.append(number,word);attachLongPressReset(b,n,isOpen);b.addEventListener('click',()=>{if(Date.now()<Number(b.dataset.suppressClickUntil||0))return;if(!ok)return;openDoor(n)});grid.append(b);}}
 function openDoor(n){
   stop(); activeDay=n; mark(n); draw();
   const d=door(n);
@@ -84,7 +98,7 @@ function openDoor(n){
   $('dialog-song-title').classList.toggle('hidden',!songTitle);
   $('dialog-artist').textContent=artist;
   $('dialog-artist').classList.toggle('hidden',!artist);
-  const img=$('dialog-image'),none=$('dialog-placeholder');
+  const img=$('dialog-image'),frame=$('dialog-image-frame'),none=$('dialog-placeholder');const framing=photoFraming(d);frame.classList.toggle('hidden',!d.photo);frame.classList.toggle('is-cropped',Boolean(d.photo)&&framing.custom);stylePhoto(img,framing);
   img.classList.toggle('hidden',!d.photo);
   none.classList.toggle('hidden',Boolean(d.photo));
   if(d.photo){img.src=d.photo;img.alt='Photograph for December '+n;}else img.removeAttribute('src');
