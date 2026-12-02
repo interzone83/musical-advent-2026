@@ -1,7 +1,7 @@
 (function adventEditor(){
 'use strict';
 const OWNER='interzone83',PUBLIC=`${OWNER}/musical-advent-2026`,PRIVATE=`${OWNER}/musical-advent-2026-admin`;
-const DEF_THEME={preset:'midnight',accent:'#e9c88a',snow:true,useBackgroundImage:false,backgroundImageId:'',shape:'soft',layout:'grid',doorPositions:null,titleScale:100,doorScale:100,imageScale:100,title:'Musical Advent Calendar',subtitle:'25 days of music & memories'};
+const DEF_THEME={preset:'midnight',accent:'#e9c88a',snow:true,useBackgroundImage:false,backgroundImageId:'',shape:'soft',layout:'grid',doorPositions:null,titleScale:100,doorScale:100,imageScale:125,title:'Musical Advent Calendar',subtitle:'25 days of music & memories'};
 const PRESETS={midnight:['#10182a','#243859','#24344f'],forest:['#092a26','#244d41','#1b4c3d'],berry:['#301a2b','#642e43','#532a40']};
 const $=id=>document.getElementById(id);
 let draft={version:1,year:2026,theme:{...DEF_THEME},doors:[]},library={version:1,assets:[]};
@@ -50,7 +50,7 @@ function refreshScaleLabels(){
   for(const [field,label,min,max,fallback] of [
     ['titleScale','title-size-value',70,160,100],
     ['doorScale','door-size-value',65,125,100],
-    ['imageScale','image-size-value',80,180,100]
+    ['imageScale','image-size-value',80,180,125]
   ])$(label).textContent=boundedPercent(draft.theme[field],min,max,fallback)+'%';
 }
 function refreshCropLabels(){
@@ -253,7 +253,7 @@ function renderGrid(){
 }
 function renderProgress(){let completed=0,partial=0;for(let n=1;n<=25;n++){let d=draft.doors.find(x=>Number(x.day)===n)||{};if(asset(d.photoId)&&asset(d.songId))completed++;else if(asset(d.photoId)||asset(d.songId))partial++;}$('progress-count').textContent=`${completed} of 25 doors ready (photo + music). ${partial} partially filled.`;}
 function themeForm(){let t=draft.theme;for(let [key,id] of [['title','setting-title'],['subtitle','setting-subtitle'],['preset','setting-preset'],['accent','setting-accent'],['shape','setting-shape'],['layout','setting-layout']])$(id).value=t[key]??DEF_THEME[key];$('setting-snow').checked=Boolean(t.snow);$('setting-use-background').checked=Boolean(t.useBackgroundImage);for(const [key,id,min,max] of [['titleScale','setting-title-size',70,160],['doorScale','setting-door-size',65,125],['imageScale','setting-image-size',80,180]]){
-  $(id).value=boundedPercent(t[key],min,max,100);
+  $(id).value=boundedPercent(t[key],min,max,key==='imageScale'?125:100);
 }refreshScaleLabels();renderBackgroundOptions();themePreview();}
 function selectList(elId,kind,value){let el=$(elId);el.replaceChildren();let empty=document.createElement('option');empty.value='';empty.textContent=kind==='photo'?'No photo selected':'No song selected';el.append(empty);for(let a of media().filter(x=>x.kind===kind).sort((a,b)=>a.name.localeCompare(b.name))){let o=document.createElement('option');o.value=a.id;o.textContent=a.name;el.append(o);}el.value=asset(value)?.kind===kind?value:'';}
 function renderPhoto(){
@@ -509,11 +509,11 @@ function applyImport(){
   status('Applied song details to '+count+' door(s) in your local draft. Use Save Draft to store them privately; publishing is separate.','good');
 }
 
-function showTest(){let d=selectedDoor(),a=asset(d.photoId),s=asset(d.songId);$('test-day').textContent=`December ${selected}, 2026`;$('test-title').textContent=d.title||('December '+selected+(selected%100>=11&&selected%100<=13?'th':selected%10===1?'st':selected%10===2?'nd':selected%10===3?'rd':'th'));$('test-message').textContent=(d.chosenBy?'Chosen by '+d.chosenBy:'')+(d.message?'\n'+d.message:'')+(d.songTitle?'\n'+d.songTitle+(d.artist?' — '+d.artist:''):'');let zone=$('test-image');zone.replaceChildren();if(a){zone.append(framedPhoto(a,d))}else{let m=document.createElement('div');m.className='empty';m.textContent='No photo assigned';zone.append(m)}let audio=$('test-audio');audio.pause();audio.removeAttribute('src');audio.load();audio.classList.toggle('hidden',!s);if(s){audio.src=photoSrc(s);audio.load()}$('test-dialog').style.setProperty('--image-scale',boundedPercent(draft.theme.imageScale,80,180,100)/100);$('test-dialog').showModal();}
+function showTest(){let d=selectedDoor(),a=asset(d.photoId),s=asset(d.songId);$('test-day').textContent=`December ${selected}, 2026`;$('test-title').textContent=d.title||('December '+selected+(selected%100>=11&&selected%100<=13?'th':selected%10===1?'st':selected%10===2?'nd':selected%10===3?'rd':'th'));$('test-message').textContent=(d.chosenBy?'Chosen by '+d.chosenBy:'')+(d.message?'\n'+d.message:'')+(d.songTitle?'\n'+d.songTitle+(d.artist?' — '+d.artist:''):'');let zone=$('test-image');zone.replaceChildren();if(a){zone.append(framedPhoto(a,d))}else{let m=document.createElement('div');m.className='empty';m.textContent='No photo assigned';zone.append(m)}let audio=$('test-audio');audio.pause();audio.removeAttribute('src');audio.load();audio.classList.toggle('hidden',!s);if(s){audio.src=photoSrc(s);audio.load()}$('test-dialog').style.setProperty('--image-scale',boundedPercent(draft.theme.imageScale,80,180,125)/100);$('test-dialog').showModal();}
 function listeners(){
 for(const [key,id,min,max] of [['titleScale','setting-title-size',70,160],['doorScale','setting-door-size',65,125],['imageScale','setting-image-size',80,180]]){
   $(id).addEventListener('input',()=>{
-    draft.theme[key]=boundedPercent($(id).value,min,max,100);
+    draft.theme[key]=boundedPercent($(id).value,min,max,key==='imageScale'?125:100);
     setDirty();refreshScaleLabels();themePreview();
   });
 }
