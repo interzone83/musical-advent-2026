@@ -34,3 +34,11 @@
 .order-step{min-width:28px;min-height:26px;border:1px solid var(--edge);background:rgba(255,255,255,.06);color:var(--ink);border-radius:6px;line-height:1}
 .order-step:disabled{opacity:.2;cursor:not-allowed}
 @media(max-width:420px){.order-row{gap:6px;padding:7px 5px}.order-date{flex-basis:43px;font-size:.75rem}.order-handle{flex-basis:27px}.order-details small{font-size:.71rem}}
+
+
+/* Discreet, local-only five-second reset for already opened doors. */
+.door.opened{touch-action:manipulation;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.door-thumbnail{-webkit-user-drag:none}
+.reset-door-dialog{width:min(440px,calc(100vw - 28px))}
+.reset-door-dialog .dialog-inner>p{margin-top:14px;color:var(--muted)}
+.reset-actions{display:flex;justify-content:flex-end;gap:10px;flex-wrap:wrap;margin-top:22px}
