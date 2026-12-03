@@ -355,6 +355,64 @@ function renderDoor(){
   for(const id of ['door-photo-zoom','door-photo-x','door-photo-y','door-photo-crop-reset'])$(id).disabled=!hasPhoto;
   refreshCropLabels();renderPhoto();renderCropSelector();
 }
+function draftAssignment(a,source=draft){
+  const doors=Array.isArray(source?.doors)?source.doors:[];
+  const days=doors.filter(d=>(a.kind==='photo'&&d.photoId===a.id)||(a.kind==='song'&&d.songId===a.id))
+    .sort((a,b)=>Number(a.day)-Number(b.day));
+  return {days,background:a.kind==='background'&&source?.theme?.backgroundImageId===a.id};
+}
+function publishedAssignment(a,source=currentPublished){
+  const doors=Array.isArray(source?.doors)?source.doors:[];
+  const days=doors.filter(d=>(a.kind==='photo'&&d.photo===a.path)||(a.kind==='song'&&d.song===a.path))
+    .sort((a,b)=>Number(a.day)-Number(b.day));
+  return {days,background:a.kind==='background'&&Boolean(source?.theme?.useBackgroundImage)&&source.theme.backgroundImage===a.path};
+}
+function usageLabel(use){
+  const info=use.days.map(d=>'Door '+d.day+(d.chosenBy?' — '+d.chosenBy:''));
+  if(use.background)info.push('Calendar background');
+  return info.length?info.join(', '):'Unassigned';
+}
+function assigned(use){return Boolean(use.background||use.days.length);}
+async function removeAsset(a){
+  if(busy)return;
+  if(!connected){status('Connect to GitHub before removing media.','bad');return;}
+  if(assigned(draftAssignment(a))||assigned(publishedAssignment(a))){
+    alert('This file is assigned to a door or the calendar background. Unassign it, save the draft and publish before removing it.');return;
+  }
+  if(!/^media\/(photos|music|backgrounds)\/[^/]+$/.test(a.path)||a.path.includes('..')){
+    status('Unsafe media path. Nothing was removed.','bad');return;
+  }
+  if(!confirm('Permanently delete “'+a.name+'” from the media library AND GitHub? This cannot be undone.'))return;
+  setBusy(true);status('Checking that “'+a.name+'” is unused…');
+  let deleted=false;
+  try{
+    // Verify remote draft, published configuration, and library at deletion time.
+    const [savedDraft,savedLibrary,live]=await Promise.all([
+      getJson(PRIVATE,'draft.json'),getJson(PRIVATE,'media-library.json'),getJson(PUBLIC,'calendar.json')
+    ]);
+    if(!live.value||!savedLibrary.value)throw Error('Could not verify the calendar and media library. Nothing removed.');
+    if(savedLibrary.sha!==shas.library)throw Error('The library changed since you connected. Reconnect first.');
+    if(assigned(draftAssignment(a))||assigned(draftAssignment(a,savedDraft.value))||assigned(publishedAssignment(a,live.value)))
+      throw Error('File is still assigned to a door/background. Unassign, save and publish first.');
+    if(savedLibrary.value.assets?.some(x=>x.id!==a.id&&x.path===a.path))
+      throw Error('Another library entry uses the same file. Nothing removed.');
+    let info=null;
+    try{info=await api(pathUrl(PUBLIC,a.path));}catch(e){if(e.status!==404)throw e;}
+    if(info){
+      if(!info.sha)throw Error('Could not verify file SHA.');
+      await api(pathUrl(PUBLIC,a.path),{method:'DELETE',headers:{'Content-Type':'application/json'},
+        body:JSON.stringify({message:'Remove unused Advent media',sha:info.sha})});
+    }
+    deleted=true;
+    const updated={...library,assets:media().filter(x=>x.id!==a.id)};
+    shas.library=await writeJson(PRIVATE,'media-library.json',updated,shas.library);
+    library=updated;currentPublished=live.value;renderAll();
+    status('Removed “'+a.name+'” from the media library and GitHub.','good');
+  }catch(e){
+    console.error(e);
+    status(deleted?'The file was removed, but the private library update failed. Reconnect before doing more edits.':'Removal cancelled: '+(e.message||String(e)),'bad');
+  }finally{setBusy(false);}
+}
 function renderLibrary(){
   const list=$('media-list');list.replaceChildren();
   const groups={
@@ -390,14 +448,17 @@ function renderLibrary(){
     }
     const detail=document.createElement('div');detail.className='label';
     const name=document.createElement('div');name.textContent=a.name;
-    const small=document.createElement('small');
-    if(a.kind==='background'){
-      small.textContent='Background Image · '+(draft.theme.backgroundImageId===a.id?'Selected background':'Not selected');
-    }else{
-      const usage=draft.doors.filter(d=>d.photoId===a.id||d.songId===a.id).map(d=>d.day).sort((a,b)=>a-b);
-      small.textContent=(a.kind==='photo'?'Door Image':'Music')+' · '+(usage.length?'Door '+usage.join(', '):'Unassigned');
+    const local=draftAssignment(a),live=publishedAssignment(a);
+    const line=document.createElement('small');line.className='media-assignment';
+    line.textContent='Draft: '+usageLabel(local);
+    detail.append(name,line);
+    if(currentPublished){
+      const publishedLine=document.createElement('small');
+      publishedLine.className='media-assignment live';
+      publishedLine.textContent='Published: '+usageLabel(live);
+      detail.append(publishedLine);
     }
-    detail.append(name,small);row.append(detail);
+    row.append(detail);
     const btn=document.createElement('button');btn.type='button';btn.className='btn small ghost';
     if(a.kind==='background'){
       btn.textContent='Use as background';
@@ -416,19 +477,27 @@ function renderLibrary(){
         setDirty();renderAll();
       };
     }
-    row.append(btn);list.append(row);
+    const actions=document.createElement('div');actions.className='media-actions';
+    const remove=document.createElement('button');remove.type='button';
+    remove.className='btn small ghost media-remove';remove.textContent='Remove';
+    const used=assigned(local)||assigned(live);
+    remove.disabled=!connected||busy||!currentPublished||used;
+    remove.title=used?'Unassign it and publish before removal':!connected?'Connect to GitHub to remove media':'Permanently delete this unused file from GitHub';
+    remove.setAttribute('aria-label','Remove '+a.name+' from GitHub');
+    remove.onclick=()=>void removeAsset(a);
+    actions.append(btn,remove);row.append(actions);list.append(row);
   }
 }
 function renderAll(){renderBackgroundOptions();themePreview();renderGrid();renderDoor();renderLibrary();renderOrder();}
 function feedbackError(e){console.error(e);status(e?.message||String(e),'bad')}
-async function connect(){const v=$('github-token').value.trim()||token;if(!v){status('Enter your GitHub token first.','bad');setTab('publish');return}token=v;setBusy(true);status('Checking GitHub access…');try{await api(`/repos/${PRIVATE}`);await api(`/repos/${PUBLIC}`);let [a,b,c]=await Promise.all([getJson(PRIVATE,'draft.json'),getJson(PRIVATE,'media-library.json'),getJson(PUBLIC,'calendar.json')]);if(a.value){draft={...a.value,theme:{...DEF_THEME,...a.value.theme},doors:Array.isArray(a.value.doors)?a.value.doors:[]};shas.draft=a.sha;orderHistory=[];doorPositionHistory=[]}if(b.value){library={...b.value,assets:Array.isArray(b.value.assets)?b.value.assets:[]};shas.library=b.sha}shas.public=c.sha;connected=true;sessionStorage.setItem('advent_2026_github_token',token);$('connection-state').textContent='Connected to GitHub';$('github-token').value='';themeForm();renderAll();setDirty(false);status('Connected. Private draft and media library loaded.','good');}catch(e){connected=false;$('connection-state').textContent='Connection failed';if(e.status===404)status('Cannot access a repository. Grant the GitHub token access to BOTH repositories and check their names.','bad');else feedbackError(e)}finally{setBusy(false)}}
-async function disconnect(){connected=false;token='';sessionStorage.removeItem('advent_2026_github_token');$('github-token').value='';$('connection-state').textContent='Not connected';status('Disconnected. Unsaved changes remain in this browser tab.');}
+async function connect(){const v=$('github-token').value.trim()||token;if(!v){status('Enter your GitHub token first.','bad');setTab('publish');return}token=v;setBusy(true);status('Checking GitHub access…');try{await api(`/repos/${PRIVATE}`);await api(`/repos/${PUBLIC}`);let [a,b,c]=await Promise.all([getJson(PRIVATE,'draft.json'),getJson(PRIVATE,'media-library.json'),getJson(PUBLIC,'calendar.json')]);if(a.value){draft={...a.value,theme:{...DEF_THEME,...a.value.theme},doors:Array.isArray(a.value.doors)?a.value.doors:[]};shas.draft=a.sha;orderHistory=[];doorPositionHistory=[]}if(b.value){library={...b.value,assets:Array.isArray(b.value.assets)?b.value.assets:[]};shas.library=b.sha}shas.public=c.sha;currentPublished=c.value||null;connected=true;sessionStorage.setItem('advent_2026_github_token',token);$('connection-state').textContent='Connected to GitHub';$('github-token').value='';themeForm();renderAll();setDirty(false);status('Connected. Private draft and media library loaded.','good');}catch(e){connected=false;$('connection-state').textContent='Connection failed';if(e.status===404)status('Cannot access a repository. Grant the GitHub token access to BOTH repositories and check their names.','bad');else feedbackError(e)}finally{setBusy(false)}}
+async function disconnect(){connected=false;currentPublished=null;token='';sessionStorage.removeItem('advent_2026_github_token');$('github-token').value='';$('connection-state').textContent='Not connected';status('Disconnected. Unsaved changes remain in this browser tab.');}
 async function saveDraft(silent=false){if(!connected)throw Error('Connect to both GitHub repositories on the Publish tab first.');shas.draft=await writeJson(PRIVATE,'draft.json',draft,shas.draft);shas.library=await writeJson(PRIVATE,'media-library.json',library,shas.library);setDirty(false);$('saved-time').textContent='Draft saved to private GitHub repository: '+new Date().toLocaleString();if(!silent)status('Draft saved privately. Public calendar unchanged.','good');}
 async function doSave(){if(busy)return;setBusy(true);status('Saving private draft…');try{await saveDraft()}catch(e){feedbackError(e)}finally{setBusy(false)}}
 async function publish(){if(busy)return;if(!connected){setTab('publish');status('Connect to GitHub first.','bad');return}let filled=draft.doors.filter(d=>asset(d.photoId)&&asset(d.songId)).length;let msg=`Publish your calendar with ${filled} fully assigned doors? This updates the PUBLIC website. Continue?`;if(!confirm(msg))return;setBusy(true);status('Saving private draft, then publishing…');try{await saveDraft(true);if(draft.theme.useBackgroundImage&&!backgroundAsset()){setTab('appearance');status('Choose a background image in Appearance before publishing.','bad');return;}
 let {backgroundImageId,...publicTheme}=draft.theme;
 publicTheme.backgroundImage=draft.theme.useBackgroundImage?backgroundAsset()?.path||'':'';
-let result={version:1,year:2026,theme:publicTheme,doors:[]};for(let day=1;day<=25;day++){let d=draft.doors.find(x=>Number(x.day)===day)||{},p=asset(d.photoId),s=asset(d.songId);result.doors.push({day,photo:p?.path||'',song:s?.path||'',photoZoom:photoFraming(d).zoom,photoX:photoFraming(d).x,photoY:photoFraming(d).y,photoCrop:selectedCrop(d),title:String(d.title||''),message:String(d.message||''),chosenBy:String(d.chosenBy||''),songTitle:String(d.songTitle||''),artist:String(d.artist||'')});}shas.public=await writeJson(PUBLIC,'calendar.json',result,shas.public);status('Published! Your public website will update once GitHub Pages finishes deploying.','good');}catch(e){feedbackError(e)}finally{setBusy(false)}}
+let result={version:1,year:2026,theme:publicTheme,doors:[]};for(let day=1;day<=25;day++){let d=draft.doors.find(x=>Number(x.day)===day)||{},p=asset(d.photoId),s=asset(d.songId);result.doors.push({day,photo:p?.path||'',song:s?.path||'',photoZoom:photoFraming(d).zoom,photoX:photoFraming(d).x,photoY:photoFraming(d).y,photoCrop:selectedCrop(d),title:String(d.title||''),message:String(d.message||''),chosenBy:String(d.chosenBy||''),songTitle:String(d.songTitle||''),artist:String(d.artist||'')});}shas.public=await writeJson(PUBLIC,'calendar.json',result,shas.public);currentPublished=result;renderLibrary();status('Published! Your public website will update once GitHub Pages finishes deploying.','good');}catch(e){feedbackError(e)}finally{setBusy(false)}}
 function fileToB64(f){return new Promise((resolve,reject)=>{let r=new FileReader();r.onload=()=>resolve(String(r.result).split(',')[1]);r.onerror=()=>reject(Error('Could not read selected file.'));r.readAsDataURL(f);})}
 async function upload(){
   if(!connected){setTab('publish');status('Connect to GitHub before uploading.','bad');return}
