@@ -42,7 +42,7 @@ function stylePhoto(img,crop,selection=null,thumbnail=false){
     img.style.objectPosition='center';
     return;
   }
-  img.style.position='relative';img.style.width='100%';img.style.height='auto';
+  img.style.position=thumbnail?'absolute':'relative';img.style.width='100%';img.style.height=thumbnail?'100%':'auto';
   img.style.left='0';img.style.top='0';img.style.objectFit=thumbnail?'cover':'contain';
   img.style.objectPosition=crop.x+'% '+crop.y+'%';
   img.style.transformOrigin=crop.x+'% '+crop.y+'%';
