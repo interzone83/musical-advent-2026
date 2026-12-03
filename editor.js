@@ -7,6 +7,7 @@ const $=id=>document.getElementById(id);
 let draft={version:1,year:2026,theme:{...DEF_THEME},doors:[]},library={version:1,assets:[]};
 let token=sessionStorage.getItem('advent_2026_github_token')||'',selected=1,dirty=false,connected=false,busy=false;
 let pendingImport=[];
+let currentPublished=null;
  let mediaFilter='photo';
 const shas={draft:null,library:null,public:null};
 const media=()=>Array.isArray(library.assets)?library.assets:[];
@@ -34,18 +35,97 @@ function photoFraming(d){
   const zoom=boundedPercent(d.photoZoom,100,250,100),x=boundedPercent(d.photoX,0,100,50),y=boundedPercent(d.photoY,0,100,50);
   return {zoom,x,y,custom:zoom!==100||x!==50||y!==50};
 }
-function framedPhoto(a,d){
-  const img=new Image();img.src=photoSrc(a);img.alt=a.name;
-  const crop=photoFraming(d);
-  if(!crop.custom)return img;
-  const frame=document.createElement('div');frame.className='photo-crop-stage';
-  img.className='cropped-photo';
-  img.style.objectPosition=crop.x+'% '+crop.y+'%';
-  img.style.transformOrigin=crop.x+'% '+crop.y+'%';
-  img.style.transform='scale('+(crop.zoom/100)+')';
-  frame.append(img);
-  return frame;
+function selectedCrop(d){
+  const c=d.photoCrop;
+  if(!c||typeof c!=='object'||!['x','y','w','h'].every(k=>Number.isFinite(c[k])))return null;
+  if(c.w<=0||c.h<=0||c.x<0||c.y<0||c.x+c.w>1.0001||c.y+c.h>1.0001)return null;
+  return c;
 }
+function defaultSelection(nw,nh){
+  const ar=nw/nh,desired=4/3,w=Math.min(1,desired/ar),h=Math.min(1,ar/desired);
+  return {x:(1-w)/2,y:(1-h)/2,w,h};
+}
+function styleCropImage(img,d){
+  const chosen=selectedCrop(d);
+  img.style.position=chosen?'absolute':'relative';
+  img.style.objectFit=chosen?'fill':'contain';
+  if(chosen){
+    img.style.width=(100/chosen.w)+'%';img.style.height=(100/chosen.h)+'%';
+    img.style.left=(-100*chosen.x/chosen.w)+'%';img.style.top=(-100*chosen.y/chosen.h)+'%';
+    img.style.transform='';img.style.transformOrigin='center';img.style.objectPosition='center';
+  }else{
+    const crop=photoFraming(d);
+    img.style.width='100%';img.style.height='100%';img.style.left='0';img.style.top='0';
+    img.style.objectPosition=crop.x+'% '+crop.y+'%';
+    img.style.transformOrigin=crop.x+'% '+crop.y+'%';
+    img.style.transform='scale('+(crop.zoom/100)+')';
+  }
+}
+function framedPhoto(a,d){
+  // A fixed-size frame prevents mobile reflow on the first crop adjustment.
+  const frame=document.createElement('div');frame.className='photo-crop-stage';
+  const img=new Image();img.src=photoSrc(a);img.alt=a.name;
+  img.dataset.assetId=a.id;img.className='cropped-photo';
+  styleCropImage(img,d);frame.append(img);return frame;
+}
+function updatePhotoFraming(){
+  const img=$('photo-preview').querySelector('.photo-crop-stage img');
+  const a=asset(selectedDoor().photoId);
+  if(img&&a&&img.dataset.assetId===a.id)styleCropImage(img,selectedDoor());
+  else renderPhoto();
+}
+function renderCropSelector(){
+  const host=$('crop-selector');host.replaceChildren();
+  const a=asset(selectedDoor().photoId),day=selected;
+  $('crop-apply').disabled=!a;
+  if(!a){$('crop-mode-status').textContent='Choose a photograph to crop.';return;}
+  const stage=document.createElement('div');stage.className='crop-source-stage';
+  const img=new Image();img.src=photoSrc(a);img.alt='Original photo';img.draggable=false;
+  const rect=document.createElement('div');rect.className='crop-selection-box';
+  rect.setAttribute('role','img');rect.setAttribute('aria-label','Selected crop area; drag to move it');
+  const handle=document.createElement('span');handle.className='crop-resize-handle';handle.setAttribute('aria-hidden','true');rect.append(handle);
+  stage.append(img,rect);host.append(stage);
+  let box=null,drag=null;
+  const place=()=>{if(!box)return;rect.style.left=box.x*100+'%';rect.style.top=box.y*100+'%';rect.style.width=box.w*100+'%';rect.style.height=box.h*100+'%';};
+  const save=()=>{
+    const d=ensureDoor(day);
+    d.photoCrop=Object.fromEntries(['x','y','w','h'].map(k=>[k,Number(box[k].toFixed(6))]));
+    setDirty();updatePhotoFraming();
+    $('crop-mode-status').textContent='Selection crop active. Save Draft and Publish to update the public calendar.';
+  };
+  img.onload=()=>{
+    if(selected!==day)return;
+    box=selectedCrop(ensureDoor(day))||defaultSelection(img.naturalWidth,img.naturalHeight);
+    place();
+    $('crop-mode-status').textContent=selectedCrop(ensureDoor(day))?'Drag or resize the selected area.':'Drag or resize the box, or tap Use this selection.';
+  };
+  img.onerror=()=>{$('crop-mode-status').textContent='Could not load the original photograph.';};
+  rect.addEventListener('pointerdown',e=>{
+    if(!box||!e.isPrimary||(e.pointerType==='mouse'&&e.button!==0))return;
+    e.preventDefault();const bounds=img.getBoundingClientRect();
+    drag={pointerId:e.pointerId,startX:e.clientX,startY:e.clientY,box:{...box},width:bounds.width,height:bounds.height,resize:e.target===handle};
+    rect.setPointerCapture(e.pointerId);
+  });
+  rect.addEventListener('pointermove',e=>{
+    if(!drag||e.pointerId!==drag.pointerId)return;
+    e.preventDefault();
+    const dx=(e.clientX-drag.startX)/drag.width,dy=(e.clientY-drag.startY)/drag.height,orig=drag.box;
+    if(drag.resize){
+      const ratio=(img.naturalWidth/img.naturalHeight)*3/4;
+      const maxW=Math.min(1-orig.x,(1-orig.y)/ratio);
+      const diff=Math.abs(dx)>Math.abs(dy/ratio)?dx:dy/ratio;
+      const w=Math.min(maxW,Math.max(Math.min(.12,maxW),orig.w+diff));
+      box={x:orig.x,y:orig.y,w,h:w*ratio};
+    }else{
+      box={...orig,x:Math.max(0,Math.min(1-orig.w,orig.x+dx)),y:Math.max(0,Math.min(1-orig.h,orig.y+dy))};
+    }
+    place();save();
+  });
+  const finish=e=>{if(!drag||e.pointerId!==drag.pointerId)return;drag=null;try{rect.releasePointerCapture(e.pointerId);}catch{}};
+  rect.addEventListener('pointerup',finish);rect.addEventListener('pointercancel',finish);rect.addEventListener('lostpointercapture',finish);
+  $('crop-apply').onclick=()=>{if(box){save();place();}};
+}
+
 function refreshScaleLabels(){
   for(const [field,label,min,max,fallback] of [
     ['titleScale','title-size-value',70,160,100],
@@ -273,7 +353,7 @@ function renderDoor(){
   const crop=photoFraming(d),hasPhoto=Boolean(asset(d.photoId));
   $('door-photo-zoom').value=crop.zoom;$('door-photo-x').value=crop.x;$('door-photo-y').value=crop.y;
   for(const id of ['door-photo-zoom','door-photo-x','door-photo-y','door-photo-crop-reset'])$(id).disabled=!hasPhoto;
-  refreshCropLabels();renderPhoto();
+  refreshCropLabels();renderPhoto();renderCropSelector();
 }
 function renderLibrary(){
   const list=$('media-list');list.replaceChildren();
@@ -348,7 +428,7 @@ async function doSave(){if(busy)return;setBusy(true);status('Saving private draf
 async function publish(){if(busy)return;if(!connected){setTab('publish');status('Connect to GitHub first.','bad');return}let filled=draft.doors.filter(d=>asset(d.photoId)&&asset(d.songId)).length;let msg=`Publish your calendar with ${filled} fully assigned doors? This updates the PUBLIC website. Continue?`;if(!confirm(msg))return;setBusy(true);status('Saving private draft, then publishing…');try{await saveDraft(true);if(draft.theme.useBackgroundImage&&!backgroundAsset()){setTab('appearance');status('Choose a background image in Appearance before publishing.','bad');return;}
 let {backgroundImageId,...publicTheme}=draft.theme;
 publicTheme.backgroundImage=draft.theme.useBackgroundImage?backgroundAsset()?.path||'':'';
-let result={version:1,year:2026,theme:publicTheme,doors:[]};for(let day=1;day<=25;day++){let d=draft.doors.find(x=>Number(x.day)===day)||{},p=asset(d.photoId),s=asset(d.songId);result.doors.push({day,photo:p?.path||'',song:s?.path||'',photoZoom:photoFraming(d).zoom,photoX:photoFraming(d).x,photoY:photoFraming(d).y,title:String(d.title||''),message:String(d.message||''),chosenBy:String(d.chosenBy||''),songTitle:String(d.songTitle||''),artist:String(d.artist||'')});}shas.public=await writeJson(PUBLIC,'calendar.json',result,shas.public);status('Published! Your public website will update once GitHub Pages finishes deploying.','good');}catch(e){feedbackError(e)}finally{setBusy(false)}}
+let result={version:1,year:2026,theme:publicTheme,doors:[]};for(let day=1;day<=25;day++){let d=draft.doors.find(x=>Number(x.day)===day)||{},p=asset(d.photoId),s=asset(d.songId);result.doors.push({day,photo:p?.path||'',song:s?.path||'',photoZoom:photoFraming(d).zoom,photoX:photoFraming(d).x,photoY:photoFraming(d).y,photoCrop:selectedCrop(d),title:String(d.title||''),message:String(d.message||''),chosenBy:String(d.chosenBy||''),songTitle:String(d.songTitle||''),artist:String(d.artist||'')});}shas.public=await writeJson(PUBLIC,'calendar.json',result,shas.public);status('Published! Your public website will update once GitHub Pages finishes deploying.','good');}catch(e){feedbackError(e)}finally{setBusy(false)}}
 function fileToB64(f){return new Promise((resolve,reject)=>{let r=new FileReader();r.onload=()=>resolve(String(r.result).split(',')[1]);r.onerror=()=>reject(Error('Could not read selected file.'));r.readAsDataURL(f);})}
 async function upload(){
   if(!connected){setTab('publish');status('Connect to GitHub before uploading.','bad');return}
@@ -519,12 +599,15 @@ for(const [key,id,min,max] of [['titleScale','setting-title-size',70,160],['door
 }
 for(const [key,id,min,max] of [['photoZoom','door-photo-zoom',100,250],['photoX','door-photo-x',0,100],['photoY','door-photo-y',0,100]]){
   $(id).addEventListener('input',()=>{
-    selectedDoor()[key]=boundedPercent($(id).value,min,max,key==='photoZoom'?100:50);
-    setDirty();refreshCropLabels();renderPhoto();
+    const d=selectedDoor();d[key]=boundedPercent($(id).value,min,max,key==='photoZoom'?100:50);
+    delete d.photoCrop; // Slider controls take precedence until the selection is moved again.
+    setDirty();refreshCropLabels();updatePhotoFraming();
+    $('crop-mode-status').textContent='Slider mode active. Drag the crop box to switch to selection mode.';
   });
 }
 $('door-photo-crop-reset').onclick=()=>{
   Object.assign(selectedDoor(),{photoZoom:100,photoX:50,photoY:50});
+  delete selectedDoor().photoCrop;
   setDirty();renderDoor();
 };
 document.querySelectorAll('.tab').forEach(el=>el.onclick=()=>setTab(el.dataset.tab));$('shuffle-door-positions').onclick=randomizeDoorPositions;$('reset-door-positions').onclick=resetDoorPositions;$('undo-door-positions').onclick=undoDoorPositions;$('order-shuffle').onclick=shuffleDoorContents;$('order-undo').onclick=undoDoorOrder;for(let [key,id] of [['title','setting-title'],['subtitle','setting-subtitle'],['preset','setting-preset'],['accent','setting-accent'],['shape','setting-shape'],['layout','setting-layout']]){$(id).addEventListener(key==='accent'?'input':'change',()=>{draft.theme[key]=$(id).value;setDirty();themePreview()});if(key==='title'||key==='subtitle')$(id).addEventListener('input',()=>{draft.theme[key]=$(id).value;setDirty();themePreview()});}$('setting-snow').onchange=()=>{draft.theme.snow=$('setting-snow').checked;setDirty()};
