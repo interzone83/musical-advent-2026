@@ -1,7 +1,7 @@
 <!doctype html><html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.sheetjs.com; style-src 'self' 'unsafe-inline'; img-src 'self' https://raw.githubusercontent.com data: blob:; media-src 'self' https://raw.githubusercontent.com blob:; connect-src 'self' https://api.github.com https://raw.githubusercontent.com https://docs.google.com; object-src 'none'; base-uri 'none'">
-<title>Advent Calendar Studio — 2026</title><link rel="stylesheet" href="styles.css?v=20261202enhance1">
+<title>Advent Calendar Studio — 2026</title><link rel="stylesheet" href="styles.css?v=20261203crop3">
 </head><body class="editor-page">
 <header class="editor-header"><div><div class="brand">✧ Advent Calendar Studio</div><small class="muted">2026 · Visual designer v1</small></div><div class="row wraprow"><a class="btn ghost small" href="index.html" target="_blank" rel="noopener">View public calendar ↗</a><span class="pill" id="connection-state">Not connected</span></div></header>
 <main class="editor-shell"><section class="editor-panel softcard" aria-label="Calendar controls"><div class="cap">Manage your calendar</div><h2>Design &amp; content</h2>
@@ -36,10 +36,13 @@
 <div class="previewbox" id="photo-preview"><span class="empty">Choose a photograph from the media library</span></div>
 <details class="section" id="photo-crop-details">
   <summary>Crop / reposition photograph</summary>
-  <p class="hint">Optional framing for the opened door. The original photograph remains unchanged.</p>
-  <label class="range-setting"><span>Zoom <output id="crop-zoom-value" for="door-photo-zoom">100%</output></span><input id="door-photo-zoom" type="range" min="100" max="250" step="5" value="100"></label>
-  <label class="range-setting"><span>Horizontal focus <output id="crop-x-value" for="door-photo-x">50%</output></span><input id="door-photo-x" type="range" min="0" max="100" step="5" value="50"></label>
-  <label class="range-setting"><span>Vertical focus <output id="crop-y-value" for="door-photo-y">50%</output></span><input id="door-photo-y" type="range" min="0" max="100" step="5" value="50"></label>
+  <p class="hint">Choose exactly which part of the photograph appears. Drag the highlighted box to move it, or drag its bottom-right corner to resize it. This works by touch on iPhone; the original stays unchanged.</p>
+  <div id="crop-selector" class="crop-selector" aria-label="Select the portion of the original photograph"></div>
+  <div class="crop-select-actions"><button class="btn small" type="button" id="crop-apply">Use this selection</button><span id="crop-mode-status" class="hint" role="status">Choose a photograph to crop.</span></div>
+  <p class="hint">The selection keeps a 4:3 shape to match the opened photograph. Sliders below are optional fine adjustments; moving one switches to slider mode.</p>
+  <label class="range-setting"><span>Zoom <output id="crop-zoom-value" for="door-photo-zoom">100%</output></span><input id="door-photo-zoom" type="range" min="100" max="250" step="1" value="100"></label>
+  <label class="range-setting"><span>Horizontal focus <output id="crop-x-value" for="door-photo-x">50%</output></span><input id="door-photo-x" type="range" min="0" max="100" step="1" value="50"></label>
+  <label class="range-setting"><span>Vertical focus <output id="crop-y-value" for="door-photo-y">50%</output></span><input id="door-photo-y" type="range" min="0" max="100" step="1" value="50"></label>
   <button class="btn small ghost" type="button" id="door-photo-crop-reset">Reset photograph framing</button>
 </details>
 <div class="btnrow"><button class="btn small ghost" id="door-test" type="button">Preview this door</button><button class="btn small ghost" id="go-media" type="button">Add media +</button></div>
@@ -76,7 +79,7 @@
 <label class="field filepicker"><span>Choose file</span><input id="upload-file" type="file" accept="image/jpeg,image/png,image/webp"></label>
 <div class="btnrow"><button class="btn small" id="upload-button" type="button">Upload to GitHub</button><button class="btn small ghost" id="scan-button" type="button">Scan GitHub folders</button></div>
 <p class="hint">Recommended maximum: 20 MB per file. Files are uploaded to the public repository, even before you publish a door.</p>
-<div class="section"><h3>Available files <span class="pill" id="media-count">0</span></h3>
+<div class="section"><h3>Available files <span class="pill" id="media-count">0</span></h3><p class="hint">Files display their assigned door and contributor in both the draft and published calendar. You can permanently remove unused files after confirmation.</p>
 <div class="tabs media-kind-tabs" role="group" aria-label="Filter available media files">
 <button class="tab active" id="media-filter-images" type="button" aria-pressed="true">Door Images (0)</button>
 <button class="tab" id="media-filter-audio" type="button" aria-pressed="false">Music (0)</button>
@@ -101,5 +104,5 @@
 <dialog id="test-dialog" class="dialog"><div class="dialog-inner"><div class="dialog-head"><div><div class="eyebrow" id="test-day">December 1</div><h2 id="test-title">Preview</h2></div><button class="close" id="test-close" type="button" aria-label="Close">×</button></div><div class="previewbox" id="test-image"></div><p id="test-message" class="reveal-message"></p><audio id="test-audio" controls style="width:100%" class="hidden"></audio></div></dialog>
 <footer class="editor-foot">Musical Advent Calendar Studio v1 · Built for Christmas 2026</footer>
 <script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js" defer></script>
-<script src="editor.js?v=20261202enhance1" defer></script>
+<script src="editor.js?v=20261203crop3" defer></script>
 </body></html>
