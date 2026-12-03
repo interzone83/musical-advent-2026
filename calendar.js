@@ -16,7 +16,34 @@ function photoFraming(d){
   const zoom=boundedPercent(d.photoZoom,100,250,100),x=boundedPercent(d.photoX,0,100,50),y=boundedPercent(d.photoY,0,100,50);
   return {zoom,x,y,custom:zoom!==100||x!==50||y!==50};
 }
-function stylePhoto(img,crop){
+function selectedCrop(d){
+  const c=d?.photoCrop;
+  if(!c||typeof c!=='object'||!['x','y','w','h'].every(k=>Number.isFinite(c[k])))return null;
+  if(c.w<=0||c.h<=0||c.x<0||c.y<0||c.x+c.w>1.0001||c.y+c.h>1.0001)return null;
+  return c;
+}
+function stylePhoto(img,crop,selection=null,thumbnail=false){
+  if(selection&&thumbnail){
+    // Tiles have variable aspect ratios. Focus them on the selected area without stretching.
+    const focusX=(selection.x+selection.w/2)*100,focusY=(selection.y+selection.h/2)*100;
+    img.style.objectPosition=focusX+'% '+focusY+'%';
+    img.style.transformOrigin=focusX+'% '+focusY+'%';
+    img.style.transform='scale('+Math.min(2.5,1/Math.min(selection.w,selection.h))+')';
+    return;
+  }
+  if(selection){
+    img.style.position='absolute';
+    img.style.objectFit='fill';
+    img.style.width=(100/selection.w)+'%';
+    img.style.height=(100/selection.h)+'%';
+    img.style.left=(-100*selection.x/selection.w)+'%';
+    img.style.top=(-100*selection.y/selection.h)+'%';
+    img.style.transform='';img.style.transformOrigin='center';
+    img.style.objectPosition='center';
+    return;
+  }
+  img.style.position='relative';img.style.width='100%';img.style.height='auto';
+  img.style.left='0';img.style.top='0';img.style.objectFit=thumbnail?'cover':'contain';
   img.style.objectPosition=crop.x+'% '+crop.y+'%';
   img.style.transformOrigin=crop.x+'% '+crop.y+'%';
   img.style.transform=crop.custom?'scale('+(crop.zoom/100)+')':'';
@@ -85,7 +112,7 @@ function displayedDoorPositions(){
   return Array.isArray(p)&&p.length===25&&p.every(day=>Number.isInteger(day)&&day>=1&&day<=25)&&new Set(p).size===25
     ?p:Array.from({length:25},(_,i)=>i+1);
 }
-function draw(){let grid=$('calendar-grid');grid.replaceChildren();let history=previewMode?previewOpened:opened();for(const n of displayedDoorPositions()){let ok=eligible(n),d=door(n),isOpen=Boolean(history[n]);let b=document.createElement('button');b.type='button';b.className='door'+(ok?'':' locked')+(isOpen?' opened':'')+(isOpen&&d.photo?' photo-revealed':'');b.setAttribute('aria-label',`December ${n}: ${isOpen?'view opened door':ok?'open door':'locked until December '+n}`);b.setAttribute('aria-disabled',String(!ok));if(isOpen&&d.photo){let photo=document.createElement('img');photo.className='door-thumbnail';photo.src=d.photo;photo.alt='';photo.loading='lazy';stylePhoto(photo,photoFraming(d));b.append(photo);}let number=document.createElement('span');number.className='door-number';number.textContent=n;let word=document.createElement('span');word.className='door-word';word.textContent=isOpen?'Opened':previewMode?'Preview door':(ok?'Open door':'Locked');b.append(number,word);attachLongPressReset(b,n,isOpen);b.addEventListener('click',()=>{if(Date.now()<Number(b.dataset.suppressClickUntil||0))return;if(!ok)return;openDoor(n)});grid.append(b);}}
+function draw(){let grid=$('calendar-grid');grid.replaceChildren();let history=previewMode?previewOpened:opened();for(const n of displayedDoorPositions()){let ok=eligible(n),d=door(n),isOpen=Boolean(history[n]);let b=document.createElement('button');b.type='button';b.className='door'+(ok?'':' locked')+(isOpen?' opened':'')+(isOpen&&d.photo?' photo-revealed':'');b.setAttribute('aria-label',`December ${n}: ${isOpen?'view opened door':ok?'open door':'locked until December '+n}`);b.setAttribute('aria-disabled',String(!ok));if(isOpen&&d.photo){let photo=document.createElement('img');photo.className='door-thumbnail';photo.src=d.photo;photo.alt='';photo.loading='lazy';stylePhoto(photo,photoFraming(d),selectedCrop(d),true);b.append(photo);}let number=document.createElement('span');number.className='door-number';number.textContent=n;let word=document.createElement('span');word.className='door-word';word.textContent=isOpen?'Opened':previewMode?'Preview door':(ok?'Open door':'Locked');b.append(number,word);attachLongPressReset(b,n,isOpen);b.addEventListener('click',()=>{if(Date.now()<Number(b.dataset.suppressClickUntil||0))return;if(!ok)return;openDoor(n)});grid.append(b);}}
 function openDoor(n){
   stop(); activeDay=n; mark(n); draw();
   const d=door(n);
@@ -98,7 +125,7 @@ function openDoor(n){
   $('dialog-song-title').classList.toggle('hidden',!songTitle);
   $('dialog-artist').textContent=artist;
   $('dialog-artist').classList.toggle('hidden',!artist);
-  const img=$('dialog-image'),frame=$('dialog-image-frame'),none=$('dialog-placeholder');const framing=photoFraming(d);frame.classList.toggle('hidden',!d.photo);frame.classList.toggle('is-cropped',Boolean(d.photo)&&framing.custom);stylePhoto(img,framing);
+  const img=$('dialog-image'),frame=$('dialog-image-frame'),none=$('dialog-placeholder');const framing=photoFraming(d);frame.classList.toggle('hidden',!d.photo);frame.classList.toggle('is-cropped',Boolean(d.photo)&&Boolean(selectedCrop(d)));stylePhoto(img,framing,selectedCrop(d));
   img.classList.toggle('hidden',!d.photo);
   none.classList.toggle('hidden',Boolean(d.photo));
   if(d.photo){img.src=d.photo;img.alt='Photograph for December '+n;}else img.removeAttribute('src');
